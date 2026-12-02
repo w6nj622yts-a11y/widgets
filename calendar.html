@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#ECEBE6;--line:#D6D7D0;--ink:#2F3934;--soft:#6E766F;--accent:#4F5A53}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;background:transparent}body{height:100%;background:var(--bg);border-radius:14px;overflow:hidden;color:var(--ink);font-family:'Times New Roman',Times,serif;font-variant-numeric:lining-nums tabular-nums}
+.panel{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:18px 16px;text-align:center}
+.greet{font-style:italic;font-size:15px;color:var(--soft)}
+.time{font-size:38px;letter-spacing:1px;margin:2px 0}
+.date{font-size:12px;letter-spacing:1px;color:var(--soft)}
+.ridge{display:block;width:100%;height:20px;margin:14px 0 16px;opacity:.6}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calhead button{background:none;border:none;color:var(--soft);font-size:18px;line-height:1;cursor:pointer;width:28px;font-family:inherit}
+.month{flex:1;font-size:12px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;font-size:13px}
+.dn{font-size:10px;letter-spacing:1px;color:var(--soft);height:20px;display:flex;align-items:center;justify-content:center}
+.d{height:26px;display:flex;align-items:center;justify-content:center}
+.d span{width:24px;height:24px;line-height:24px;border-radius:50%;display:inline-block;text-align:center}
+.d.o{color:#B3B8B1}
+.d.t span{background:var(--accent);color:#F2F1EC}
+</style></head><body>
+<div class="panel">
+  <div class="calhead"><button id="prev" aria-label="Previous month">&lsaquo;</button><div class="month" id="month"></div><button id="next" aria-label="Next month">&rsaquo;</button></div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+let view=new Date();view.setDate(1);
+function cal(){const g=document.getElementById('grid'),t=new Date(),y=view.getFullYear(),m=view.getMonth();
+ document.getElementById('month').textContent=view.toLocaleDateString('en-GB',{month:'long'})+' '+y;
+ let html='';['M','T','W','T','F','S','S'].forEach(d=>html+='<div class="dn">'+d+'</div>');
+ const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();
+ for(let i=first-1;i>=0;i--)html+='<div class="d o"><span>'+(prev-i)+'</span></div>';
+ for(let d=1;d<=days;d++){const isT=d===t.getDate()&&m===t.getMonth()&&y===t.getFullYear();html+='<div class="d'+(isT?' t':'')+'"><span>'+d+'</span></div>';}
+ const tail=(7-(first+days)%7)%7;for(let d=1;d<=tail;d++)html+='<div class="d o"><span>'+d+'</span></div>';
+ g.innerHTML=html;}
+document.getElementById('prev').onclick=()=>{view.setMonth(view.getMonth()-1);cal()};
+document.getElementById('next').onclick=()=>{view.setMonth(view.getMonth()+1);cal()};
+cal();
+</script>
+</body></html>

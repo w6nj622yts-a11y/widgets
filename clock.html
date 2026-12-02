@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#ECEBE6;--line:#D6D7D0;--ink:#2F3934;--soft:#6E766F;--accent:#4F5A53}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;background:transparent}body{height:100%;background:var(--bg);border-radius:14px;overflow:hidden;color:var(--ink);font-family:'Times New Roman',Times,serif;font-variant-numeric:lining-nums tabular-nums}
+.panel{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:18px 16px;text-align:center}
+.greet{font-style:italic;font-size:15px;color:var(--soft)}
+.time{font-size:38px;letter-spacing:1px;margin:2px 0}
+.date{font-size:12px;letter-spacing:1px;color:var(--soft)}
+.ridge{display:block;width:100%;height:20px;margin:14px 0 16px;opacity:.6}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calhead button{background:none;border:none;color:var(--soft);font-size:18px;line-height:1;cursor:pointer;width:28px;font-family:inherit}
+.month{flex:1;font-size:12px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;font-size:13px}
+.dn{font-size:10px;letter-spacing:1px;color:var(--soft);height:20px;display:flex;align-items:center;justify-content:center}
+.d{height:26px;display:flex;align-items:center;justify-content:center}
+.d span{width:24px;height:24px;line-height:24px;border-radius:50%;display:inline-block;text-align:center}
+.d.o{color:#B3B8B1}
+.d.t span{background:var(--accent);color:#F2F1EC}
+</style></head><body>
+<div class="panel">
+  <div class="greet" id="greet">Good day</div>
+  <div class="time" id="time">--:--</div>
+  <div class="date" id="date"></div>
+</div>
+<script>
+function tick(){const n=new Date(),h=n.getHours();
+ document.getElementById('greet').textContent=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ document.getElementById('time').textContent=n.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ document.getElementById('date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+tick();setInterval(tick,10000);
+</script>
+</body></html>
